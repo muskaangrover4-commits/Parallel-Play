@@ -1,26 +1,69 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f7f1ec;
+  --surface: rgba(255, 249, 245, 0.92);
+  --surface-soft: rgba(246, 236, 232, 0.88);
+  --surface-strong: rgba(234, 214, 212, 0.9);
+  --border-soft: rgba(119, 79, 92, 0.12);
+  --border-strong: rgba(119, 79, 92, 0.2);
+  --text-strong: #291721;
+  --text-soft: #5d4451;
+  --text-muted: #8e7380;
+  --accent: #f4b9cb;
+  --accent-soft: #efd6df;
+  --accent-strong: #8c3756;
+  --shadow-soft: 0 24px 70px rgba(52, 28, 40, 0.08);
 }
 
 @theme inline {
   --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-foreground: var(--text-strong);
+  --font-sans: "Avenir Next", "Segoe UI", sans-serif;
+  --font-mono: "SFMono-Regular", "SF Mono", "Menlo", monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+[data-theme="dark"] {
+  --background: #140d16;
+  --surface: rgba(28, 18, 30, 0.88);
+  --surface-soft: rgba(48, 31, 50, 0.78);
+  --surface-strong: rgba(73, 47, 75, 0.9);
+  --border-soft: rgba(246, 221, 228, 0.08);
+  --border-strong: rgba(246, 221, 228, 0.16);
+  --text-strong: #fff4f7;
+  --text-soft: #d6b9c4;
+  --text-muted: #a88492;
+  --accent: #d97a9a;
+  --accent-soft: #4d2338;
+  --accent-strong: #f1a0c0;
+  --shadow-soft: 0 24px 70px rgba(0, 0, 0, 0.32);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+  background:
+    radial-gradient(circle at top left, color-mix(in oklab, var(--accent-soft) 60%, transparent) 0%, transparent 45%),
+    radial-gradient(circle at bottom right, color-mix(in oklab, var(--accent) 22%, transparent) 0%, transparent 36%),
+    var(--background);
 }
 
 body {
   background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  color: var(--text-strong);
+  font-family: "Avenir Next", "Segoe UI", sans-serif;
+  min-height: 100vh;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::selection {
+  background: color-mix(in oklab, var(--accent) 72%, white);
+  color: var(--text-strong);
 }
